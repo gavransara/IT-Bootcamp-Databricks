@@ -1,0 +1,52 @@
+resources:
+  jobs:
+    market_plus_projekat:
+      name: market_plus_projekat
+      email_notifications:
+        on_failure:
+          - saragavran@gmail.com
+      schedule:
+        quartz_cron_expression: 0 0 22 * * ?
+        timezone_id: Europe/Budapest
+        pause_status: UNPAUSED
+      tasks:
+        - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/saragavran@gmail.com/GATE 3/01_raw
+            source: WORKSPACE
+        - task_key: 02_refined_kupci
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/saragavran@gmail.com/GATE 3/02_refined_kupci
+            source: WORKSPACE
+        - task_key: 02_refined_prodaja
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/saragavran@gmail.com/GATE 3/02_refined_prodaja
+            source: WORKSPACE
+        - task_key: 02_refined_proizvodi
+          depends_on:
+            - task_key: 01_raw
+          notebook_task:
+            notebook_path: /Workspace/Users/saragavran@gmail.com/GATE 3/02_refined_proizvodi
+            source: WORKSPACE
+        - task_key: 03_modeled
+          depends_on:
+            - task_key: 02_refined_kupci
+            - task_key: 02_refined_prodaja
+            - task_key: 02_refined_proizvodi
+          notebook_task:
+            notebook_path: /Workspace/Users/saragavran@gmail.com/GATE 3/03_model
+            source: WORKSPACE
+        - task_key: 04_odrzavanje
+          depends_on:
+            - task_key: 03_modeled
+          notebook_task:
+            notebook_path: /Workspace/Users/saragavran@gmail.com/GATE 3/04_odrzavanje
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/saragavran@gmail.com
