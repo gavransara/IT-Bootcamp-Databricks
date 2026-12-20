@@ -5,10 +5,11 @@ resources:
       email_notifications:
         on_failure:
           - saragavran@gmail.com
-      schedule:
-        quartz_cron_expression: 0 0 22 * * ?
-        timezone_id: Europe/Budapest
-        pause_status: UNPAUSED
+      trigger:
+        pause_status: PAUSED
+        periodic:
+          interval: 5
+          unit: MINUTES
       tasks:
         - task_key: 01_raw
           notebook_task:
